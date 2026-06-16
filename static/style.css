@@ -1,0 +1,47 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 480px;
+  margin: 2rem auto;
+  color: #222;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#score {
+  font-weight: bold;
+}
+
+section {
+  margin-top: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+select, input, button {
+  font-size: 1rem;
+  padding: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+button {
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+#memory-flash {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 0.25rem;
+  margin: 1rem 0;
+}
+
+#result {
+  font-weight: bold;
+}

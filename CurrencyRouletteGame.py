@@ -6,11 +6,15 @@ class CurrencyGame(Game):
     def __init__(self, difficulty):
         super().__init__(difficulty)
 
+    FALLBACK_EXCHANGE_RATE = 3.7  # used if the live exchange rate API is unreachable
+
     def get_money_interval(self):
-        # Get the current exchange rate from USD to ILS using the currency API
-        response = requests.get("https://api.exchangerate-api.com/v4/latest/USD")
-        data = response.json()
-        exchange_rate = data["rates"]["ILS"]
+        try:
+            response = requests.get("https://api.exchangerate-api.com/v4/latest/USD", timeout=5)
+            response.raise_for_status()
+            exchange_rate = response.json()["rates"]["ILS"]
+        except (requests.RequestException, KeyError, ValueError):
+            exchange_rate = self.FALLBACK_EXCHANGE_RATE
 
         # Generate an interval based on difficulty and exchange rate
         t = random.randint(1, 100)

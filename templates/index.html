@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>World of Games</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>World of Games</h1>
+    <div id="score">Score: {{ score }}</div>
+  </header>
+
+  <main>
+    <section id="setup">
+      <label for="game-select">Game</label>
+      <select id="game-select">
+        <option value="1">Memory Game</option>
+        <option value="2">Guess the Number</option>
+        <option value="3">Currency Roulette</option>
+      </select>
+
+      <label for="difficulty-select">Difficulty (1-5)</label>
+      <select id="difficulty-select">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <button id="start-btn">Start Game</button>
+    </section>
+
+    <section id="play-area" hidden>
+      <p id="message"></p>
+      <div id="memory-flash" hidden></div>
+      <input id="guess-input" type="text" placeholder="Your answer">
+      <button id="submit-btn">Submit</button>
+      <p id="result"></p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
